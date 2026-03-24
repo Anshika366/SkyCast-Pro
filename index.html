@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkyCast Pro | Industrial Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="overlay"></div>
+    <div class="container">
+      <aside class="sidebar">
+        <h2 class="logo">SkyCast <span>Pro</span></h2>
+        <div class="search-box">
+          <input type="text" id="cityInput" placeholder="Search City..." />
+          <button id="searchBtn">GO</button>
+          <button id="geoBtn" title="Current Location">📍</button>
+        </div>
+        <div class="history">
+          <h3>Recent Searches</h3>
+          <ul id="historyList"></ul>
+        </div>
+      </aside>
+
+      <main class="dashboard">
+        <div class="top-bar">
+          <div class="info-group">
+            <div class="aqi-badge">AQI: <span id="aqiLevel">--</span></div>
+            <div class="update-tag">
+              Updated: <span id="lastUpdated">Never</span>
+            </div>
+          </div>
+          <div class="unit-toggle">
+            <span>°C</span>
+            <label class="switch">
+              <input type="checkbox" id="unitCheckbox" />
+              <span class="slider"></span>
+            </label>
+            <span>°F</span>
+          </div>
+        </div>
+
+        <section id="weatherMain" class="weather-card hidden">
+          <div class="main-header">
+            <h1 id="cityName">Loading...</h1>
+            <p id="date"></p>
+          </div>
+          <div class="temp-display">
+            <img id="weatherIcon" src="" alt="Weather icon" />
+            <h2 id="temperature">--</h2>
+            <p id="description">--</p>
+          </div>
+          <div class="stats-grid">
+            <div class="stat">
+              <span>💧 Humidity</span><b id="humidity">--</b>
+            </div>
+            <div class="stat"><span>🌬️ Wind</span><b id="windSpeed">--</b></div>
+            <div class="stat">
+              <span>🌡️ Feels Like</span><b id="feelsLike">--</b>
+            </div>
+          </div>
+        </section>
+
+        <section class="chart-section hidden">
+          <h3>24-Hour Temperature Trend</h3>
+          <canvas id="tempChart"></canvas>
+        </section>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
